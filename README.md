@@ -38,36 +38,6 @@ A Windows app that removes the Mark of the Web (the `Zone.Identifier` alternate 
 - OS: Windows 10 (version 1803 or later) / Windows 11
 - .NET Framework 4.7.2 or later (included with Windows 11)
 
-### Notes
-
-- You cannot drag & drop from a normal (non-elevated) Explorer onto an app running as administrator (a Windows restriction). Start the app without elevated privileges.
-- The executable is not code-signed, so Windows SmartScreen may show a warning depending on your environment.
-
----
-
-## Building
-
-The build uses the C# compiler (`csc.exe`) that ships with Windows. No additional tools are needed.
-
-```
-build.bat
-```
-
-This produces `ZoneId-Cleaner.exe`. The build uses these files:
-
-| File | Description |
-| --- | --- |
-| `ZoneId-Cleaner.cs` | Application source |
-| `ZoneId-Cleaner.Strings.cs` | Per-language table of UI strings (Japanese and English) |
-| `ZoneId-Cleaner.ico` | Application icon |
-| `ZoneId-Cleaner.manifest` | High DPI declaration |
-| `build.bat` | Build script |
-| `make-icon.cs` | Source for regenerating the icon (`.ico`); not needed for a normal build |
-
-### Adding a language
-
-In `ZoneId-Cleaner.Strings.cs`, add a dictionary with the same keys as the English one (`En`), and add one `case` for the language in `Select()`. Any missing key is shown in English.
-
 ---
 
 ## License
